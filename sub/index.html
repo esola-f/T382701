@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <!-- 1. 万が一JavaScriptがオフの環境用のバックアップ（指定の長いURLへ） -->
+  <meta http-equiv="refresh" content="0; url=https://cart.esola-f.com/Page/subscription.aspx?utm_source=flyer&utm_medium=2701sub&utm_campaign=2701sub">
+  
+  <script>
+    // 2. 基本のリダイレクト先（パラメータ付きの長いURL）
+    const targetUrl = "https://cart.esola-f.com/Page/subscription.aspx?utm_source=flyer&utm_medium=2701sub&utm_campaign=2701sub";
+    
+    // 3. もしメルマガ側でさらに末尾へパラメータを追加された場合も考慮して引き継ぐ
+    const currentParams = window.location.search;
+    if (currentParams) {
+      // 既に?が含まれている場合は&で結合
+      const separator = targetUrl.includes('?') ? '&' : '?';
+      window.location.href = targetUrl + separator + currentParams.substring(1);
+    } else {
+      window.location.href = targetUrl;
+    }
+  </script>
+</head>
+<body>
+  <p>ページを移動しています... 切り替わらない場合は <a href="https://cart.esola-f.com/Page/subscription.aspx?utm_source=flyer&utm_medium=2701sub&utm_campaign=2701sub">こちら</a> をクリックしてください。</p>
+</body>
+</html>
